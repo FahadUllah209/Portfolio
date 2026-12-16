@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Wide desktop layout kicks in when the window is landscape */
+@custom-variant wide (@media (min-aspect-ratio: 11/10));
+
+/* Lamp off => <html data-theme="dark"> */
+@custom-variant night (&:where([data-theme=dark] *));
+
+@theme {
+  --color-wall: #d7d3cb;
+  --color-ink: #1b1b1b;
+  --color-cream: #f3ecdc;
+  --color-poster-red: #c8321f;
+  --color-poster-orange: #e8662a;
+  --color-poster-green: #1f6b45;
+  --color-poster-blue: #1d4f9c;
+  --color-wood: #9a6a3f;
+  --font-heading: var(--font-archivo), "Arial Black", Impact, sans-serif;
+  --font-body: var(--font-dm), system-ui, sans-serif;
+}
+
+:root {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --avail: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  color-scheme: light;
+}
+@supports (height: 100dvh) {
+  :root { --avail: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+}
+
+/* concrete wall texture */
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
